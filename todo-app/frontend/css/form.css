@@ -1,0 +1,148 @@
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="date"].form-control {
+  height: 44px;
+  padding: 8px 12px;
+  line-height: normal;
+  color: var(--text-primary);
+  color-scheme: light;
+}
+
+input[type="date"].form-control::-webkit-datetime-edit-fields-wrapper,
+input[type="date"].form-control::-webkit-datetime-edit-text,
+input[type="date"].form-control::-webkit-datetime-edit-day-field,
+input[type="date"].form-control::-webkit-datetime-edit-month-field,
+input[type="date"].form-control::-webkit-datetime-edit-year-field {
+  color: var(--text-primary);
+}
+
+input[type="date"].form-control::-webkit-datetime-edit-day-field:focus,
+input[type="date"].form-control::-webkit-datetime-edit-month-field:focus,
+input[type="date"].form-control::-webkit-datetime-edit-year-field:focus {
+  background-color: var(--accent-soft);
+  color: var(--text-primary);
+  border-radius: 4px;
+}
+
+input[type="date"].form-control::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+input[type="date"].form-control::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.form-control:focus {
+  border-color: var(--accent);
+}
+
+.form-control.is-invalid {
+  border-color: var(--danger);
+  background-color: var(--danger-bg);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 68px;
+}
+
+.field-error {
+  min-height: 0;
+  font-size: 0.8125rem;
+  color: var(--danger);
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--accent-soft);
+}
+
+@media (min-width: 481px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
